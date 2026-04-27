@@ -1,0 +1,69 @@
+---
+import { Heart } from 'lucide-astro';
+
+const hobbies = [
+  {
+    title: 'Alp Disiplini Kayak',
+    description: 'Kış aylarında hız ve adrenalini karlı zirvelerde arıyorum.',
+    image: '/skiing.png'
+  },
+  {
+    title: '3D Tasarım & Baskı',
+    description: 'Artillery X4 Plus ile fikirlerimi fiziksel objelere dönüştürüyorum.',
+    image: '/3dprint.png'
+  },
+  {
+    title: 'Doğa Yürüyüşü',
+    description: 'Doğada vakit geçirerek zihnimi tazeliyorum.',
+    image: 'https://images.unsplash.com/photo-1551632432-c735e7a030bc?auto=format&fit=crop&q=80&w=400'
+  }
+];
+---
+
+<section id="about" class="py-24">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-8">Kodun Ötesinde <span class="text-rose-400">Ben</span></h2>
+        <p class="text-slate-400 text-lg leading-relaxed mb-8">
+          Yazılım benim için sadece bir iş değil, bir tutku. Ancak bilgisayar ekranının ötesinde de hayatı dolu dolu yaşamayı seviyorum. 
+          Disiplin ve sabır gerektiren hobilerim, mühendislik yaklaşımlarımı da besliyor.
+        </p>
+        
+        <div class="space-y-6">
+          <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
+            <div class="p-3 rounded-xl bg-rose-500/20 text-rose-400">
+              <Heart class="w-6 h-6" />
+            </div>
+            <div>
+              <h4 class="text-xl font-bold mb-1">Neden Alp Disiplini?</h4>
+              <p class="text-slate-400 text-sm">Hızlı karar verme ve dinamik dengenin en saf hali.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
+            <div class="p-3 rounded-xl bg-purple-500/20 text-purple-400">
+              <Heart class="w-6 h-6" />
+            </div>
+            <div>
+              <h4 class="text-xl font-bold mb-1">Neden 3D Printing?</h4>
+              <p class="text-slate-400 text-sm">Dijital tasarımı atomlara dönüştürmenin hazzı tarif edilemez.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        {hobbies.map((hobby, index) => (
+          <div class={`relative rounded-3xl overflow-hidden aspect-[4/5] ${index === 1 ? 'mt-12' : ''}`}>
+            <img src={hobby.image} alt={hobby.title} class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <h3 class="text-xl font-bold mb-2">{hobby.title}</h3>
+              <p class="text-slate-300 text-xs opacity-0 group-hover:opacity-100 transition-opacity">{hobby.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

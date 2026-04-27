@@ -1,0 +1,61 @@
+---
+import { Cpu, Server, Database, ShieldCheck } from 'lucide-astro';
+
+const skillGroups = [
+  {
+    title: 'Backend Development',
+    icon: Server,
+    skills: ['C#', 'Python', 'Node.js', 'Yapay Zeka (AI)', 'ASP.NET Core', 'Express'],
+    color: 'text-blue-400'
+  },
+  {
+    title: 'Hardware & Embedded',
+    icon: Cpu,
+    skills: ['STM32', 'ESP32', 'Arduino', 'C/C++', 'Sensors', 'Robotics'],
+    color: 'text-emerald-400'
+  },
+  {
+    title: 'Database Systems',
+    icon: Database,
+    skills: ['PostgreSQL', 'MSSQL', 'MySQL', 'Redis', 'MongoDB', 'SQLite'],
+    color: 'text-amber-400'
+  },
+  {
+    title: 'DevSecOps & SRE',
+    icon: ShieldCheck,
+    skills: ['Docker', 'GitHub Actions', 'Fly.io', 'Trivy', 'Gitleaks', 'Semgrep'],
+    color: 'text-purple-400'
+  }
+];
+---
+
+<section id="skills" class="py-24 relative overflow-hidden">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(88,28,135,0.05)_0%,transparent_70%)] -z-10"></div>
+  
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Yetenek <span class="text-emerald-400">Setim</span></h2>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+        Yazılım ve donanım dünyasının kesişim noktasında, uçtan uca çözümler üretebilmek için kullandığım teknolojiler.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {skillGroups.map((group) => (
+        <div class="glass p-8 rounded-3xl border border-white/5 hover:border-white/10 transition-all duration-300 group">
+          <div class={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${group.color}`}>
+            <group.icon class="w-7 h-7" />
+          </div>
+          <h3 class="text-xl font-bold mb-4">{group.title}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.skills.map(skill => (
+              <span class="text-sm text-slate-400 flex items-center gap-2">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

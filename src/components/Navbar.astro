@@ -1,0 +1,30 @@
+---
+const navItems = [
+  { name: 'Başlangıç', href: '#home', nameEn: 'Home' },
+  { name: 'Projeler', href: '#projects', nameEn: 'Projects' },
+  { name: 'Yetenekler', href: '#skills', nameEn: 'Skills' },
+  { name: 'Deneyim', href: '#experience', nameEn: 'Experience' },
+  { name: 'Hakkımda', href: '#about', nameEn: 'About' },
+  { name: 'Blog', href: '#blog', nameEn: 'Blog' },
+  { name: 'İletişim', href: '#contact', nameEn: 'Contact' },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-center p-4">
+  <div class="glass flex items-center gap-6 px-6 py-3 rounded-full border border-white/10 shadow-2xl">
+    <div class="flex items-center gap-4">
+      {navItems.map(item => (
+        <a 
+          href={item.href} 
+          class="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200"
+        >
+          {item.name}
+        </a>
+      ))}
+    </div>
+    <div class="h-4 w-[1px] bg-white/10"></div>
+    <button class="text-sm font-medium text-slate-400 hover:text-white transition-colors">
+      EN
+    </button>
+  </div>
+</nav>

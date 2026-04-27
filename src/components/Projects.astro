@@ -1,0 +1,99 @@
+---
+import { ExternalLink, Github } from 'lucide-astro';
+
+const projects = [
+  {
+    title: 'Akıllı Kar Önleme Sistemi',
+    description: 'Çatılarda tehlikeli kar birikimini sensörlerle tespit edip otomatik olarak tahliye eden IoT tabanlı sistem.',
+    problem: 'Kış aylarında çatılarda biriken karın yarattığı çökme riski ve buz sarkıtlarının tehlikesi.',
+    solution: 'Isıtıcı elemanlar ve titreşim modüllerinin gömülü sistemler (STM32) ile optimize kontrolü.',
+    tech: ['STM32', 'C++', 'IoT', 'Sensör Füzyonu'],
+    image: '/snow_prevention.png',
+    link: '#',
+    github: '#'
+  },
+  {
+    title: 'TEKNOFEST 2026 (İKA)',
+    description: 'İnsansız Kara Aracı (İKA) kategorisi için geliştirilen, gömülü sistemler ve yapay zeka tabanlı otonom sürüş ve keşif sistemi.',
+    problem: 'Zorlu arazi koşullarında otonom navigasyon ve nesne tanıma zorlukları.',
+    solution: 'Gelişmiş sensör füzyonu, gömülü sistem optimizasyonu ve derin öğrenme algoritmaları ile %95+ doğruluk sağlandı.',
+    tech: ['Python', 'ROS', 'Gömülü Sistemler', 'Yapay Zeka', 'C++', 'PyTorch'],
+    image: '/teknofest.png',
+    link: '#',
+    github: '#'
+  },
+  {
+    title: '2D CNC Yazıcı (Plotter)',
+    description: 'G-Code komutlarını işleyerek hassas çizimler yapan, step motor kontrollü 2D yazıcı sistemi.',
+    problem: 'Karmaşık vektörel çizimlerin manuel aktarılmasındaki hata payı ve zorluklar.',
+    solution: 'CNC Shield ve step motorlar kullanılarak geliştirilen yüksek hassasiyetli çizim mekanizması.',
+    tech: ['Arduino/ESP32', 'C++', 'GRBL', 'CNC Shield'],
+    image: '/2d_printer.png',
+    link: '#',
+    github: '#'
+  }
+];
+---
+
+<section id="projects" class="py-24 bg-slate-950/50">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+      <div class="max-w-2xl">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">Seçkin <span class="text-purple-400">Projeler</span></h2>
+        <p class="text-slate-400 text-lg">
+          Gerçek dünya problemlerine getirdiğim yenilikçi çözümler ve teknik derinlik içeren çalışmalarım.
+        </p>
+      </div>
+      <a href="#" class="text-purple-400 hover:text-purple-300 font-medium transition-colors flex items-center gap-2 mb-2">
+        Tümünü Gör <ExternalLink class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {projects.map((project) => (
+        <div class="group relative bg-white/5 rounded-3xl overflow-hidden border border-white/10 hover:border-purple-500/50 transition-all duration-500 hover:-translate-y-2">
+          <div class="aspect-video overflow-hidden">
+            <img 
+              src={project.image} 
+              alt={project.title}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+          </div>
+          
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-3">{project.title}</h3>
+            <p class="text-slate-400 text-sm mb-6 line-clamp-2">{project.description}</p>
+            
+            <div class="space-y-4 mb-8">
+              <div class="text-xs">
+                <span class="text-slate-500 font-bold uppercase tracking-wider block mb-1">Problem:</span>
+                <span class="text-slate-300">{project.problem}</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-500 font-bold uppercase tracking-wider block mb-1">Çözüm:</span>
+                <span class="text-slate-300">{project.solution}</span>
+              </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-8">
+              {project.tech.map(t => (
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-slate-300">
+                  {t}
+                </span>
+              ))}
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <a href={project.github} class="p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                <Github class="w-5 h-5" />
+              </a>
+              <a href={project.link} class="flex-1 flex justify-center items-center gap-2 px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-600 font-semibold transition-colors">
+                Detaylar <ExternalLink class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

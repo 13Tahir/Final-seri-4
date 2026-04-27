@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Experience from '../components/Experience.astro';
+import About from '../components/About.astro';
+import Blog from '../components/Blog.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Tahir Doğan | Portfolyo">
+	<main>
+    <Navbar />
+    <Hero />
+    <Projects />
+    <Skills />
+    <Experience />
+    <About />
+    <Blog />
+    <Contact />
+    <Footer />
+	</main>
+</Layout>
+
+<style>
+	main {
+		color: white;
+		width: 100%;
+		font-size: 20px;
+		line-height: 1.6;
+	}
+</style>

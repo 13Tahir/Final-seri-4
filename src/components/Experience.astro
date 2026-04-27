@@ -1,0 +1,55 @@
+---
+import { GraduationCap, Briefcase } from 'lucide-astro';
+
+const timeline = [
+  {
+    type: 'experience',
+    title: 'Kurucu Başkan',
+    organization: 'RoboCode Topluluğu',
+    date: '2023 - Günümüz',
+    description: 'Yazılım ve robotik meraklılarını bir araya getirerek projeler üretiyor, eğitimler düzenliyoruz.',
+    icon: Briefcase,
+    color: 'bg-purple-500'
+  },
+  {
+    type: 'education',
+    title: 'Bilgisayar Mühendisliği',
+    organization: 'Bitlis Eren Üniversitesi',
+    date: '2022 - 2026 (Beklenen)',
+    description: 'GPA: 3.42/4.00. Önemli Dersler: Veri Yapıları ve Algoritmalar, İşletim Sistemleri, Mikroişlemciler, Yapay Zeka Temelleri.',
+    icon: GraduationCap,
+    color: 'bg-blue-500'
+  }
+];
+---
+
+<section id="experience" class="py-24 bg-slate-950/50">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Deneyim & <span class="text-blue-400">Eğitim</span></h2>
+      
+      <div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+        
+        {timeline.map((item, index) => (
+          <div class={`relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
+            <!-- Icon -->
+            <div class={`flex items-center justify-center w-10 h-10 rounded-full border border-white/10 ${item.color} text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 -translate-x-1/2`}>
+              <item.icon class="w-5 h-5" />
+            </div>
+            
+            <!-- Content -->
+            <div class="w-[calc(100%-2.5rem)] md:w-[45%] glass p-8 rounded-3xl border border-white/5 group-hover:border-white/10 transition-all duration-300">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-widest">{item.date}</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-1">{item.title}</h3>
+              <div class="text-lg font-medium text-slate-300 mb-4">{item.organization}</div>
+              <p class="text-slate-400 leading-relaxed">{item.description}</p>
+            </div>
+          </div>
+        ))}
+        
+      </div>
+    </div>
+  </div>
+</section>

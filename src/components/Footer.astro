@@ -1,0 +1,54 @@
+---
+import { Github, Twitter, Linkedin, ExternalLink } from 'lucide-astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="py-12 border-t border-white/5">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-12 mb-12">
+      <div class="col-span-2">
+        <h3 class="text-2xl font-bold mb-6">Tahir <span class="text-purple-400">Doğan</span></h3>
+        <p class="text-slate-400 max-w-sm">
+          Geleceğin teknolojilerini bugün inşa eden bir mühendis adayı. 
+          Sürdürülebilir ve güvenli yazılım çözümleri.
+        </p>
+      </div>
+      
+      <div>
+        <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-slate-500">Bağlantılar</h4>
+        <ul class="space-y-4 text-slate-400">
+          <li><a href="#home" class="hover:text-white transition-colors">Başlangıç</a></li>
+          <li><a href="#projects" class="hover:text-white transition-colors">Projeler</a></li>
+          <li><a href="#skills" class="hover:text-white transition-colors">Yetenekler</a></li>
+          <li><a href="#contact" class="hover:text-white transition-colors">İletişim</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-slate-500">Sistem</h4>
+        <ul class="space-y-4 text-slate-400">
+          <li>
+            <a href="https://status.tahirdogan.com" class="flex items-center gap-2 hover:text-white transition-colors">
+              <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              Sistem Durumu
+            </a>
+          </li>
+          <li><a href="/health" class="hover:text-white transition-colors">Health Check</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6">
+      <p class="text-slate-500 text-sm">
+        © {year} Tahir Doğan. Tüm hakları saklıdır.
+      </p>
+      
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-slate-400 hover:text-white transition-colors"><Github class="w-5 h-5" /></a>
+        <a href="#" class="text-slate-400 hover:text-white transition-colors"><Twitter class="w-5 h-5" /></a>
+        <a href="#" class="text-slate-400 hover:text-white transition-colors"><Linkedin class="w-5 h-5" /></a>
+      </div>
+    </div>
+  </div>
+</footer>

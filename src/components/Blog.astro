@@ -1,0 +1,29 @@
+---
+const posts = [
+  {
+    title: 'Gömülü Sistemlerde C++ Optimizasyonu',
+    date: '15 Mart 2024',
+    excerpt: 'STM32 ve benzeri mikrodenetleyicilerde bellek yönetimini nasıl optimize ederiz?'
+  },
+  {
+    title: 'Neden Astro Tercih Etmelisiniz?',
+    date: '10 Nisan 2024',
+    excerpt: 'Lighthouse skorlarımı 100e nasıl çıkardım? Astro ile tanışın.'
+  }
+];
+---
+
+<section id="blog" class="py-24 bg-slate-950">
+  <div class="container mx-auto px-6">
+    <h2 class="text-4xl font-bold mb-12">Son <span class="text-blue-400">Yazılarım</span></h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      {posts.map(post => (
+        <div class="glass p-8 rounded-3xl border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer group">
+          <span class="text-sm text-slate-500">{post.date}</span>
+          <h3 class="text-2xl font-bold mt-2 mb-4 group-hover:text-blue-400 transition-colors">{post.title}</h3>
+          <p class="text-slate-400 text-sm">{post.excerpt}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
